@@ -67,4 +67,17 @@ public class ShoppingCartService
         shoppingCartRepository.save(existing);
         return getByUserId(userId);
     }
+
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity) {
+
+        CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        if (existing == null) {
+            return null;
+        }
+
+        existing.setQuantity(quantity);
+        shoppingCartRepository.save(existing);
+        return getByUserId(userId);
+    }
 }
