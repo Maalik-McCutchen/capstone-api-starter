@@ -54,13 +54,13 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        ShoppingCart shoppingCart = shoppingCartService.addProduct(userId, productId);
+        ShoppingCart saved = shoppingCartService.addProduct(userId, productId);
 
-        if (shoppingCart == null) {
+        if (saved == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No product with id " + productId);
         }
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(shoppingCart);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
 
