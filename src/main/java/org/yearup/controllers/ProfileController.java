@@ -2,10 +2,7 @@ package org.yearup.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Profile;
 import org.yearup.models.User;
@@ -40,5 +37,20 @@ public class ProfileController {
         }
 
         return profile;
+    }
+
+    @PutMapping
+    public Profile updateProfile(Principal principal, @RequestBody Profile profile) {
+
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        Profile updated = profileService.update(userId, profile);
+        if (updated == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Profile not found for user with id " + userId);
+        }
+
+        return updated;
     }
 }
