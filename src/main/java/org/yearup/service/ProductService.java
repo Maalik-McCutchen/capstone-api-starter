@@ -23,6 +23,7 @@ public class ProductService
                 ? productRepository.findByCategoryId(categoryId)
                 : productRepository.findAll();
 
+        // Removed the featured only filter so all matching products are returned.
         return products.stream()
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
@@ -54,6 +55,8 @@ public class ProductService
         existing.setCategoryId(product.getCategoryId());
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
+
+        // Bug fix: ensure the updated stock quantity is saved to the database.
         existing.setStock(product.getStock());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
