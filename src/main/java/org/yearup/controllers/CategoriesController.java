@@ -9,13 +9,12 @@ import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
-
 import java.util.List;
 
-// add the annotations to make this a REST controller
-// add the annotation to make this controller the endpoint for the following url
-    // http://localhost:8080/categories
-// add annotation to allow cross site origin requests
+// Handles HTTP requests for categories and products.
+// @RestController allows the controller to return data as JSON.
+// @RequestMapping sets the URL to /categories.
+// @CrossOrigin allows the frontend to communicate with the API.
 @RestController
 @RequestMapping("/categories")
 @CrossOrigin
@@ -25,27 +24,30 @@ public class CategoriesController
     private ProductService productService;
 
 
-    // create an Autowired constructor to inject the categoryService and productService
+    // Constructor injection to category and product services.
     public CategoriesController(CategoryService categoryService, ProductService productService) {
         this.categoryService = categoryService;
         this.productService = productService;
     }
 
-    // add the appropriate annotation for a get action
+    // GET /categories - Returns all categories.
+    // Everyone can access this endpoint without authentication.
     @GetMapping
     @PreAuthorize("permitAll()")
     public List<Category> getAll()
     {
-        // find and return all categories
+        // Return all categories.
         return categoryService.getAllCategories();
     }
 
-    // add the appropriate annotation for a get action
+    // GET /categories/{id} - Returns a category by its id.
+    // Everyone can access this endpoint without authentication.
     @GetMapping("/{id}")
     @PreAuthorize("permitAll()")
     public Category getById(@PathVariable int id)
     {
-        // get the category by id
+        // Get the category by id.
+        // Return 404 if the category does not exist.
         Category category = categoryService.getById(id);
         if (category == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
@@ -53,53 +55,57 @@ public class CategoriesController
         return category;
     }
 
-    // the url to return all products in category 1 would look like this
-    // http://localhost:8080/categories/1/products
+    // GET /categories/{categoryId}/products
+    // Returns all products to category.
+    // Everyone can access this endpoint without authentication.
     @GetMapping("{categoryId}/products")
     @PreAuthorize("permitAll()")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
-        // get a list of product by categoryId
+        // Get list of product by categoryId.
         return productService.listByCategoryId(categoryId);
     }
 
-    // add annotation to call this method for a POST action
-    // add annotation to ensure that only an ADMIN can call this function
+    // POST /categories - Creates a new category.
+    // Only authenticated users with the ADMIN role can access this endpoint.
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
     {
-        // insert the category and return it with status 201 Created
+        // Save the new category and return it with 201 created.
         Category saved = categoryService.create(category);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
+    // PUT /categories/{id} - Updates an existing category.
+    // Only administrators can update categories.
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
     {
-        // update the category by id and return the updated category (200 OK)
+        // Return 404 Not Found if the category does not exist.
         Category updated = categoryService.update(id, category);
         if (updated == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
+        // Return the updated category with 200 OK.
         return updated;
     }
 
 
-    // add annotation to call this method for a DELETE action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
+    // DELETE /categories/{id} - Deletes an existing category.
+    // Only administrators can delete categories.
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
-        // delete the category by id and return status 204 No Content
+        // Check that the category exists before deleting it.
         if (categoryService.getById(id) == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No category with id " + id);
         }
         categoryService.delete(id);
+
+        // Return 204 No Content after deleting the category.
         return ResponseEntity.noContent().build();
     }
 }
