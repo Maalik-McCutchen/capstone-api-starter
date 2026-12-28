@@ -35,7 +35,7 @@ public class ShoppingCartService
         for (CartItem cartItem : cartItems) {
             Product product = productService.getById(cartItem.getProductId());
 
-            // Skip the cart item if its  product does not exist.
+            // Skip the cart item if its product does not exist.
             if (product == null) {
                 continue;
             }
