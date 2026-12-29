@@ -24,6 +24,7 @@ public class ProductService
                 : productRepository.findAll();
 
         // Removed the featured only filter so all matching products are returned.
+        // .filter(Product::isFeatured)
         return products.stream()
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)

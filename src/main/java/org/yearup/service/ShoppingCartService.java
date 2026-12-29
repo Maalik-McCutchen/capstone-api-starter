@@ -100,7 +100,7 @@ public class ShoppingCartService
     }
 
     // Removes all items from the user's shopping cart.
-    // @Transactional clearCart runs within a database transaction.
+    // @Transactional clearCart runs within a database. Changes are rolled back if a runtime exception occurs.
     @Transactional
     public ShoppingCart clearCart(int userId) {
 
