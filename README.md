@@ -1,26 +1,17 @@
-# Project Title
+# Video Game Store WebApp
 
-<!-- HOW TO USE THIS TEMPLATE
-     Save it as README.md at the root of your project, next to pom.xml. Replace every comment like this one
-     with your own text; comments do not show on GitHub, so what you leave untouched shows as an empty heading.
-     Two sections are optional and say so: Class Diagram, and Data and configuration. When your project does not
-     need one, delete the whole section, heading included. Every other section stays. -->
-
-<!-- One sentence under the title: what the app is, for whom.
-     Example: A console app that keeps a store's inventory in a csv file and lets a clerk search it. -->
+- An application that allows customers to browse
+  gaming products, manage their shopping carts, and complete purchases.
 
 ## Description of the Project
 
-<!-- Three to five sentences. What the application does, who uses it, what problem it solves.
-     Write it for someone who has never seen the workbook: a recruiter, a classmate, you in six months. -->
-
-## Class Diagram
-
-<!-- OPTIONAL. Only when the project asks for one (Capstone 2 onward). Export the diagram as a PNG into the
-     images folder and keep the line below. If your project has no class diagram, delete this whole section,
-     heading included. -->
-
-![Class Diagram](images/class-diagram.png)
+- The Video Game Store is an application that allows
+  users to browse video games and gaming items, filter products,
+  manage their shopping carts, update their profiles, and place orders.
+  Admin can also create, update, and delete products and
+  categories. The backend was developed using Java, Spring Boot, and
+  MySQL. This project is my understanding of REST APIs,
+  database, authentication, debugging, and unit testing.
 
 ## Features
 
