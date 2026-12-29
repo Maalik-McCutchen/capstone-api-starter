@@ -59,7 +59,8 @@
 
 - Java 17
 - IntelliJ IDEA
-<!-- Add anything else you used: a library, Maven plugins, an external tool. For a console app this list is short. That is fine. -->
+- MySQL
+- Insomnia
 
 ## Demo
 
@@ -82,36 +83,49 @@
 
 ## A piece of code I am proud of
 
-<!-- Paste one short block of your own code (5 to 15 lines) between the three backticks, then write two
-     or three sentences: what it does and why you chose to write it that way. This is what you show on
-     demo day and what you talk about in an interview. -->
+- I am proud of this piece of code because it brings my understanding of everything we learned for API. 
+  It converts each shopping cart item into an order line item, saves the purchased products to the database, and 
+  clears the shopping cart after the order is created. This helped me better understand how services, repositories, and 
+  database work together.
 
-```java
+```
+for (ShoppingCartItem item : shoppingCart.getItems().values()) {
+
+    OrderLineItem orderLineItem = new OrderLineItem();
+
+    orderLineItem.setOrderId(savedOrder.getOrderId());
+    orderLineItem.setProductId(item.getProductId());
+    orderLineItem.setSalesPrice(item.getProduct().getPrice());
+    orderLineItem.setQuantity(item.getQuantity());
+    orderLineItem.setDiscount(item.getDiscountPercent());
+
+    orderLineItemRepository.save(orderLineItem);
+}
+shoppingCartService.clearCart(userId);
+return savedOrder;
 
 ```
 
 ## Future Work
 
-<!-- What you would add or fix next, one bullet each. Unfinished bonuses belong here. -->
-
--
--
+- Clean up the code better and add more comments throughout the project
+- Add a potato joke
 
 ## Resources
 
-<!-- What helped you: the workbook, the week's hub pages, a tutorial, a documentation page. Real links. -->
-
 - Java YearUp Fall 2026 hub: <https://raymaroun.github.io/yearup-java-fall2026/>
--
+- https://raymaroun.github.io/yearup-java-fall2026/week-12/index.html#09-two-proofs
 
 ## Author
 
-<!-- Your name and, if you like, your GitHub profile link. For a team workshop, one line per person with what each one built. -->
-
-- **Your Name**
+- **Maalik McCutchen**
 
 ## Thanks
 
-<!-- Optional. The people who helped: the instructor, a classmate who debugged with you, a mentor. -->
+- Thank you to Raymond for being patient with us for the past 3 months of the boot camp and for providing us 
+  with more than enough resources for our exercises, workshops, capstones, and study time.
 
-- Thank you to ... for ...
+- Thank you to Adrian for asking so many questions about your code. It has helped me test my own logic and think about 
+  situations I might not have thought about.
+
+- Thank you to Zion for asking for help when you're stuck. It helps me test my logic and work through problems together.
