@@ -15,22 +15,23 @@
 
 ## Features
 
-<!-- One bullet per thing the app can do, in the order of your menu. Mark bonuses.
-     For an API (Capstone 3), one line per endpoint instead: method, path, what it does.
-     Be honest: list what works. If something is half done, say so under Future Work instead.
-     Example:
-     - Shows every product in the store
-     - Searches products by name (bonus) -->
-
--
--
--
+- POST `/register` - Register a new user.
+- POST `/login` - Authenticate a user and return a token.
+- GET `/categories` - Get all categories.
+- GET `/categories/{id}` - Get a category by ID.
+- GET `/categories/{id}/products` - Get products by category.
+- POST `/categories` - Create a new category (Admin only).
+- PUT `/categories/{id}` - Update a category (Admin only).
+- DELETE `/categories/{id}` - Delete a category (Admin only).
+- GET `/cart` - Get the current user's shopping cart.
+- POST `/cart/products/{productId}` - Add a product to the cart or increase its quantity.
+- PUT `/cart/products/{productId}` - Update a product's quantity in the cart (Bonus).
+- DELETE `/cart` - Clear the current user's shopping cart.
+- GET `/profile` - Get the current user's profile.
+- PUT `/profile` - Update the current user's profile.
+- POST `/orders` - Convert the user's shopping cart into an order, save the purchased products, and clear the cart.
 
 ## User Stories
-
-<!-- The stories you worked from, one per bullet, in the format you learned in Workbook 3b:
-     As a [type of user], I want [some goal] so that [some reason].
-     Same text as the cards on your GitHub project board. -->
 
 - As a user, I want to search product categories, and manage categories so that I can organize the store
 - As a user, I want product searches and updates to work correctly so that I can see the product information is working
@@ -53,17 +54,6 @@
 3. Wait for IntelliJ to finish indexing (progress bar at the bottom).
 4. Open `src/main/java/com/pluralsight/YourMainClassName.java`. <!-- replace YourMainClassName with the class that has main -->
 5. Right-click inside the file and choose Run 'YourMainClassName.main()'.
-
-### Data and configuration
-
-<!-- OPTIONAL. Anything the program needs that is not code: data files and where they must sit, files the
-     program creates, a database script to run first, a settings file to edit (connection, port).
-     If there is nothing, delete this subsection, heading included.
-     Example:
-     - `inventory.csv` sits at the project root, next to `pom.xml`. The program reads it at start.
-     - `logs.txt` is created by the program at the project root on the first run. -->
-
--
 
 ## Technologies Used
 
